@@ -153,6 +153,7 @@ def main():
         return
     update = {
         "schema": 1,
+        "appId": "vpn",
         "packageName": manifest["packageName"],
         "channel": channel,
         "versionName": manifest["versionName"],
@@ -162,7 +163,10 @@ def main():
         "signerSha256": manifest["signerSha256"],
         "assets": assets,
     }
-    (dist / "aboezzat-proxy-update.json").write_text(json.dumps(update, indent=2) + "\n", newline="\n")
+    update_text = json.dumps(update, indent=2) + "\n"
+    (dist / "aboezzat-proxy-update.json").write_text(update_text, newline="\n")
+    # The AboAdam App Store looks for update.json; keep the legacy name for the VPN updater.
+    (dist / "update.json").write_text(update_text, newline="\n")
     print(json.dumps(update, indent=2))
 
 
