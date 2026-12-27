@@ -6,13 +6,15 @@ on:
       - main
     paths:
       - 'nb4a.properties'
+      - 'buildScript/release_assets.py'
+      - '.github/workflows/release.yml'
   # Keep manual dispatch available for recovery or intentional re-publishing of a new version.
   workflow_dispatch:
     inputs:
       publish:
         description: Publish the release v<VERSION_NAME> at this commit (otherwise the APKs are only uploaded as a workflow artifact)
         type: boolean
-        default: true
+        default: false
 concurrency:
   group: release
   cancel-in-progress: false
@@ -34,7 +36,7 @@ jobs:
       - name: Version
         id: version
         env:
-          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         run: |
           set -euo pipefail
           VERSION_NAME=$(sed -n 's/^VERSION_NAME=//p' nb4a.properties | tr -d '\r[:space:]')
@@ -79,5 +81,6 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           set -euo pipefail
-          bash buildScript/release_notes.sh "$VERSION_NAME" > "$RUNNER_TEMP/release.md"
+          bash buildScript/release_notes.sh "$VERSION_NAME" > "$RUNNER_TEMP/changelog.md"
+          { printf "%s\n\n" "$VERSION_NAME"; cat "$RUNNER_TEMP/changelog.md"; } > "$RUNNER_TEMP/release.md"
           gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/release.md"
