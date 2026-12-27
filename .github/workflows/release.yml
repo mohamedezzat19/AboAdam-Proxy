@@ -1,6 +1,6 @@
 name: AboEzzat Proxy Release
 on:
-  # Publish automatically whenever a version bump reaches main.
+  # Build artifacts when release metadata changes; public publishing requires explicit approval.
   push:
     branches:
       - main
