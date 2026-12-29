@@ -8,6 +8,9 @@ on:
       - 'nb4a.properties'
       - 'buildScript/release_assets.py'
       - '.github/workflows/release.yml'
+      - '.github/actions/throne-core/action.yml'
+      - 'app/src/main/**'
+      - 'CHANGELOG.md'
   # Keep manual dispatch available for recovery or intentional re-publishing of a new version.
   workflow_dispatch:
     inputs:
