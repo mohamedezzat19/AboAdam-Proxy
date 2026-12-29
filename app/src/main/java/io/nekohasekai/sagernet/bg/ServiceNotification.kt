@@ -76,44 +76,39 @@ class ServiceNotification(
     /** Whether the screen is on; the traffic looper stops polling the core while it is off. */
     val screenOn = MutableStateFlow(SagerNet.power.isInteractive)
 
+    // Avoid reposting an unchanged notification every second on idle connections.
+    private var postedSpeed: String? = null
+    private var postedTotal: String? = null
+
     suspend fun postNotificationSpeedUpdate(stats: SpeedDisplayData) {
-        useBuilder {
-            if (showDirectSpeed) {
-                val speedDetail = (service as Context).getString(
-                    R.string.speed_detail, service.getString(
-                        R.string.speed, Formatter.formatFileSize(service, stats.txRateProxy)
-                    ), service.getString(
-                        R.string.speed, Formatter.formatFileSize(service, stats.rxRateProxy)
-                    ), service.getString(
-                        R.string.speed,
-                        Formatter.formatFileSize(service, stats.txRateDirect)
-                    ), service.getString(
-                        R.string.speed,
-                        Formatter.formatFileSize(service, stats.rxRateDirect)
-                    )
-                )
-                it.setStyle(NotificationCompat.BigTextStyle().bigText(speedDetail))
-                it.setContentText(speedDetail)
-            } else {
-                val speedSimple = (service as Context).getString(
-                    R.string.traffic, service.getString(
-                        R.string.speed, Formatter.formatFileSize(service, stats.txRateProxy)
-                    ), service.getString(
-                        R.string.speed, Formatter.formatFileSize(service, stats.rxRateProxy)
-                    )
-                )
-                it.setStyle(null)
-                it.setContentText(speedSimple)
-            }
-            it.setSubText(
-                service.getString(
-                    R.string.traffic,
-                    Formatter.formatFileSize(service, stats.txTotal),
-                    Formatter.formatFileSize(service, stats.rxTotal)
-                )
+        val direct = showDirectSpeed
+        fun speed(bytes: Long) = service.getString(
+            R.string.speed, Formatter.formatFileSize(service, bytes)
+        )
+        val speedText = if (direct) {
+            service.getString(
+                R.string.speed_detail,
+                speed(stats.txRateProxy), speed(stats.rxRateProxy),
+                speed(stats.txRateDirect), speed(stats.rxRateDirect)
             )
+        } else {
+            service.getString(R.string.traffic, speed(stats.txRateProxy), speed(stats.rxRateProxy))
         }
-        update()
+        val totalText = service.getString(
+            R.string.traffic,
+            Formatter.formatFileSize(service, stats.txTotal),
+            Formatter.formatFileSize(service, stats.rxTotal)
+        )
+        val changed = useBuilder {
+            if (speedText == postedSpeed && totalText == postedTotal) return@useBuilder false
+            postedSpeed = speedText
+            postedTotal = totalText
+            it.setStyle(if (direct) NotificationCompat.BigTextStyle().bigText(speedText) else null)
+            it.setContentText(speedText)
+            it.setSubText(totalText)
+            true
+        }
+        if (changed) update()
     }
 
     suspend fun postNotificationTitle(newTitle: String) {
@@ -133,6 +128,8 @@ class ServiceNotification(
             it.setContentText(null)
             it.setSubText(null)
             it.setStyle(null)
+            postedSpeed = null
+            postedTotal = null
         }
         update()
     }
