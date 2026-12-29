@@ -4,7 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="18dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="14dp">
 
     <!-- The speeds left of the FAB, the exit right of it; equal halves keep the gap under the centred FAB. -->
     <LinearLayout
@@ -25,7 +28,8 @@
                 android:ellipsize="marquee"
                 android:singleLine="true"
                 android:textColor="?whiteOrTextPrimary"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:fontFamily="sans" />
 
             <TextView
                 android:id="@+id/rx"
@@ -65,7 +69,9 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textColor="?whiteOrTextPrimary"
-        android:textSize="16sp"
+        android:textSize="14sp"
+        android:fontFamily="sans-medium"
+        android:paddingTop="4dp"
         tools:text="@string/connection_test_available" />
 
 </LinearLayout>
