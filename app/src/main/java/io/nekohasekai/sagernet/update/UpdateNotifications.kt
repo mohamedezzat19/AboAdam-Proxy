@@ -11,6 +11,7 @@ import android.text.format.Formatter
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import io.nekohasekai.sagernet.R
+import io.nekohasekai.sagernet.ktx.Logs
 
 /** The update channel: "available" (daily check), download progress, install prompt and failures. */
 @SuppressLint("MissingPermission")
@@ -38,7 +39,13 @@ object UpdateNotifications {
     }
 
     private fun post(context: Context, id: Int, builder: NotificationCompat.Builder) {
-        runCatching { NotificationManagerCompat.from(context).notify(id, builder.build()) }
+        val manager = NotificationManagerCompat.from(context)
+        if (!manager.areNotificationsEnabled()) {
+            Logs.w("Update notification $id was not posted: app notifications are disabled")
+            return
+        }
+        runCatching { manager.notify(id, builder.build()) }
+            .onFailure { Logs.w("Could not post update notification $id", it) }
     }
 
     private fun activityIntent(context: Context) = PendingIntent.getActivity(
