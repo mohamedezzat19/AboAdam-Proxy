@@ -1389,8 +1389,8 @@
     <string name="update_channel_beta">القناة: الإصدارات الرسمية والتجريبية</string>
     <string name="update_channel_stable">القناة: الإصدارات الرسمية</string>
     <string name="update_check">التحقق من التحديثات</string>
-    <string name="update_check_auto">التحقق من التحديثات يوميًا</string>
-    <string name="update_check_auto_sum">إظهار إشعار عند توفر إصدار جديد</string>
+    <string name="update_check_auto">فحص التحديثات كل 6 ساعات</string>
+    <string name="update_check_auto_sum">فحص التحديثات في الخلفية كل 6 ساعات عند توفر الإنترنت</string>
     <string name="update_check_failed">تعذّر التحقق من التحديثات</string>
     <string name="update_checking">جارٍ التحقق من التحديثات…</string>
     <string name="update_current_version">الإصدار الحالي: %s</string>
