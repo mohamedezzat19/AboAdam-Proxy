@@ -3,8 +3,8 @@
     <string name="app_name">أبو آدم بروكسي</string>
     <string name="app_name_long">أبو آدم بروكسي</string>
 
-    <string name="menu_group">مجموعة</string>
-    <string name="menu_configuration">ترتيب</string>
+    <string name="menu_group">المجموعات</string>
+    <string name="menu_configuration">الملفات</string>
     <string name="version_x">الإصدار (%s)</string>
     <string name="app_version">إصدار</string>
     <string name="github">مصدر الرمز</string>
@@ -68,7 +68,7 @@
     <string name="allow_access">السماح بالاتصالات من الشبكة المحلية</string>
     <string name="route_profile">حدد ملف التعريف…</string>
     <string name="route_proxy">بروکسی</string>
-    <string name="menu_route">طريق</string>
+    <string name="menu_route">التوجيه</string>
     <string name="metered_summary">نظام تلميح لمعاملة VPN على أنها محسوبة</string>
     <string name="allow_bypass">السماح للتطبيقات بتجاوز VPN</string>
     <string name="allow_bypass_summary">يمكن للتطبيقات التي تطلب ذلك الاتصال خارج VPN، مثل إشعارات Google الفورية (FCM)</string>
@@ -112,7 +112,7 @@
     <string name="vpn_error">%s</string>
     <string name="stopping">جارٍ إيقاف التشغيل…</string>
     <string name="stop">قف</string>
-    <string name="service_failed">باءت بالفشل:</string>
+    <string name="service_failed">فشل تشغيل الخدمة:</string>
     <string name="local_dns_failed">تعذّر الاتصال: لم تستجب DNS الشبكة (%1$s). عيّن DNS مباشرًا عاملًا.</string>
     <string name="local_dns_failed_system">تعذّر الاتصال: لم تستجب DNS النظام. عيّن DNS مباشرًا عاملًا.</string>
     <string name="invalid_server">اسم الخادم غير صالح</string>
@@ -146,9 +146,9 @@
     <string name="service_subscription">خدمة تحديث الاشتراك</string>
     <string name="subscription">الاشتراك</string>
     <string name="group_basic">أساسي</string>
-    <string name="connection_test_timeout_error">نفذ الوقت</string>
+    <string name="connection_test_timeout_error">انتهت مهلة الاتصال</string>
     <string name="connection_test_refused">الاتصال مرفوض</string>
-    <string name="connection_test_clear_results">المقاصة نتائج الاختبار</string>
+    <string name="connection_test_clear_results">مسح نتائج الاختبار</string>
     <string name="connection_test">اختبار الاتصال</string>
     <string name="clear_traffic_statistics">مسح إحصائيات حركة المرور</string>
     <string name="always_show_address_sum">اعرض دائمًا عنوان الخادم على بطاقة التكوين</string>
@@ -181,7 +181,7 @@
     <string name="subscriptions">الاشتراكات</string>
     <string name="not_connected">غير متصل</string>
     <string name="vpn_connected">متصل، انقر للتحقق من الاتصال</string>
-    <string name="connecting">يتصل…</string>
+    <string name="connecting">جارٍ الاتصال…</string>
     <string name="undo">تراجع</string>
     <plurals name="added">
         <item quantity="zero">تمت إضافة %d عنصر</item>
@@ -211,17 +211,17 @@
     <string name="ssh_private_key">مفتاح خاص</string>
     <string name="ssh_auth_type_none">لا شيء</string>
     <string name="preview_hint_dont_show_again">عدم الإظهار مرة أخرى</string>
-    <string name="speed_test_settings">Speed test</string>
-    <string name="speed_test_mode">Speed test mode</string>
-    <string name="speed_test_mode_download_upload">Download + upload</string>
-    <string name="speed_test_mode_download">Download only</string>
-    <string name="speed_test_mode_upload">Upload only</string>
-    <string name="speed_test_mode_simple_download">Simple download</string>
-    <string name="speed_test_timeout_ms">Speed test timeout (ms)</string>
+    <string name="speed_test_settings">اختبار السرعة</string>
+    <string name="speed_test_mode">نوع اختبار السرعة</string>
+    <string name="speed_test_mode_download_upload">تنزيل ورفع</string>
+    <string name="speed_test_mode_download">تنزيل فقط</string>
+    <string name="speed_test_mode_upload">رفع فقط</string>
+    <string name="speed_test_mode_simple_download">تنزيل مبسّط</string>
+    <string name="speed_test_timeout_ms">مهلة اختبار السرعة (مللي ثانية)</string>
     <string name="simple_download_url">Simple download URL</string>
-    <string name="speed_test_url_invalid">Enter a valid HTTP or HTTPS URL</string>
-    <string name="speed_test_confirm_title">Run speed test?</string>
-    <string name="speed_test_confirm_message">Speed testing can use significant data. Profiles are tested one at a time through their own proxy.</string>
+    <string name="speed_test_url_invalid">أدخل رابط HTTP أو HTTPS صحيحًا</string>
+    <string name="speed_test_confirm_title">هل تريد بدء اختبار السرعة؟</string>
+    <string name="speed_test_confirm_message">قد يستهلك اختبار السرعة قدرًا كبيرًا من البيانات. سيتم اختبار كل ملف اتصال على حدة عبر البروكسي الخاص به.</string>
 
     <string name="profile_share_config">ترتيب</string>
     <string name="disconnect">قطع الاتصال</string>
@@ -1423,7 +1423,7 @@
     <string name="update_reason_no_manifest">لا يحتوي الإصدار على مانيفست تحديث</string>
     <string name="update_restart_note">يتوقف الاتصال أثناء استبدال التطبيق ويُستأنف بعد التحديث.</string>
     <string name="update_size">الحجم: %s</string>
-    <string name="update_up_to_date">Throne محدّث</string>
+    <string name="update_up_to_date">أبو آدم بروكسي محدّث</string>
     <string name="update_verifying">جارٍ التحقق من التحديث…</string>
     <string name="use_dns_object">استخدام كائن DNS مخصص</string>
     <string name="use_dns_object_sum">استبدال قسم DNS بالكامل بالكائن أدناه</string>
@@ -2943,4 +2943,7 @@
     <string name="autosel_notice_exhausted_upstream">توقف كل ملف قيد التشغيل عن العمل عبر القفزات التي أمامه — إعادة البناء بالمرشحين التاليين.</string>
     <string name="validation_route_outbound_chain_selector">لا يمكن لقواعد التوجيه استخدام السلسلة «%1$s»: فهي تحتوي على منتقٍ تلقائي، لذا لا يمكن إلا تشغيلها. اختر صادرًا آخر.</string>
     <string name="route_outbound_chain_selector">يرسل ملف التوجيه حركة المرور إلى %1$s، الذي يحتوي على منتقٍ تلقائي؛ لا يمكن إلا تشغيل مثل هذه السلسلة، لا استخدامها في قواعد التوجيه</string>
+    <string name="simple_download_url">رابط التنزيل المباشر لاختبار السرعة</string>
+    <string name="update_check_auto">فحص التحديثات تلقائيًا يوميًا</string>
+    <string name="settings_diagnostics_sum">تشخيص أداء النواة والاتصال</string>
 </resources>
