@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Abo Adam Proxy</string>
-    <string name="app_name_long" translatable="false">Abo Adam Proxy for Android</string>
+    <string name="app_name">Abo Adam Proxy</string>
+    <string name="app_name_long">Abo Adam Proxy for Android</string>
     <string name="app_desc">Abo Adam Proxy — an Android proxy client powered by sing-box.</string>
     <string name="project">Project</string>
     <string name="github">Source code</string>
