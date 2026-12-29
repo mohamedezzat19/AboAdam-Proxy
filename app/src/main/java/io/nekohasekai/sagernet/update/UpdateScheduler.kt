@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-/** The Android-only daily update check (updateCheckAuto): a notification when a newer release exists. */
+/** The Android-only periodic update check (updateCheckAuto): a notification when a newer release exists. */
 object UpdateScheduler {
 
     private const val WORK_NAME = "UpdateCheck"
@@ -41,7 +41,7 @@ object UpdateScheduler {
                     workManager.cancelUniqueWork(WORK_NAME).await()
                     return@runOnDefaultDispatcher
                 }
-                val request = PeriodicWorkRequest.Builder(CheckTask::class.java, 1, TimeUnit.DAYS)
+                val request = PeriodicWorkRequest.Builder(CheckTask::class.java, 6, TimeUnit.HOURS)
                     .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                     .setInputData(
                         // Runs in the :bg process like the other workers.
