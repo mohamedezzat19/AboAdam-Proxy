@@ -218,7 +218,7 @@
     <string name="speed_test_mode_upload">رفع فقط</string>
     <string name="speed_test_mode_simple_download">تنزيل مبسّط</string>
     <string name="speed_test_timeout_ms">مهلة اختبار السرعة (مللي ثانية)</string>
-    <string name="simple_download_url">Simple download URL</string>
+    <string name="simple_download_url">رابط التنزيل المباشر لاختبار السرعة</string>
     <string name="speed_test_url_invalid">أدخل رابط HTTP أو HTTPS صحيحًا</string>
     <string name="speed_test_confirm_title">هل تريد بدء اختبار السرعة؟</string>
     <string name="speed_test_confirm_message">قد يستهلك اختبار السرعة قدرًا كبيرًا من البيانات. سيتم اختبار كل ملف اتصال على حدة عبر البروكسي الخاص به.</string>
