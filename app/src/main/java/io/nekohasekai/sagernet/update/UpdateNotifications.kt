@@ -115,5 +115,15 @@ object UpdateNotifications {
 
     fun cancelProgress(context: Context) = NotificationManagerCompat.from(context).cancel(ID_PROGRESS)
 
+    /** Remove a stale ongoing download notification left by process death or an interrupted install. */
+    fun cancelLeftover(context: Context) {
+        val manager = NotificationManagerCompat.from(context)
+        runCatching {
+            if (manager.activeNotifications.any { it.id == ID_PROGRESS && it.isOngoing }) {
+                manager.cancel(ID_PROGRESS)
+            }
+        }
+    }
+
     fun cancelAvailable(context: Context) = NotificationManagerCompat.from(context).cancel(ID_AVAILABLE)
 }
