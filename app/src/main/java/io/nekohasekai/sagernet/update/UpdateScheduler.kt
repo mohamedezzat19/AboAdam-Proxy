@@ -82,7 +82,7 @@ object UpdateScheduler {
                     Result.success()
                 }
                 is UpdateChecker.Result.UpToDate -> Result.success()
-                // A temporary GitHub/network failure must not be recorded as a successful daily check.
+                // A temporary GitHub/network failure must not be recorded as a successful update check.
                 is UpdateChecker.Result.Failed -> {
                     Logs.w("UpdateScheduler: transient update check failure: ${result.message}")
                     Result.retry()
