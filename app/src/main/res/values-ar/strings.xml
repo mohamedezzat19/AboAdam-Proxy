@@ -2004,7 +2004,7 @@
     <string name="amnezia_quic_signature_domain">النطاق المراد محاكاته</string>
     <string name="amnezia_quic_signature_failed">تعذّر إنشاء توقيع QUIC</string>
     <string name="settings_diagnostics">التشخيص</string>
-    <string name="settings_diagnostics_sum">ملف أداء النواة</string>
+    <string name="settings_diagnostics_sum">تشخيص أداء النواة والاتصال</string>
     <string name="diagnostics_profile">ملف الأداء</string>
     <string name="diagnostics_intro">يحلّل أداء النواة باستخدام pprof. لا يحتوي ملف الأداء نفسه على أي معلومات عن تكويناتك، لكن إن ضمّنت السجلات أيضًا فستظهر فيها معلومات عن تكويناتك.</string>
     <string name="diagnostics_contention">تنافس الأقفال</string>
@@ -2943,7 +2943,4 @@
     <string name="autosel_notice_exhausted_upstream">توقف كل ملف قيد التشغيل عن العمل عبر القفزات التي أمامه — إعادة البناء بالمرشحين التاليين.</string>
     <string name="validation_route_outbound_chain_selector">لا يمكن لقواعد التوجيه استخدام السلسلة «%1$s»: فهي تحتوي على منتقٍ تلقائي، لذا لا يمكن إلا تشغيلها. اختر صادرًا آخر.</string>
     <string name="route_outbound_chain_selector">يرسل ملف التوجيه حركة المرور إلى %1$s، الذي يحتوي على منتقٍ تلقائي؛ لا يمكن إلا تشغيل مثل هذه السلسلة، لا استخدامها في قواعد التوجيه</string>
-    <string name="simple_download_url">رابط التنزيل المباشر لاختبار السرعة</string>
-    <string name="update_check_auto">فحص التحديثات تلقائيًا يوميًا</string>
-    <string name="settings_diagnostics_sum">تشخيص أداء النواة والاتصال</string>
 </resources>
