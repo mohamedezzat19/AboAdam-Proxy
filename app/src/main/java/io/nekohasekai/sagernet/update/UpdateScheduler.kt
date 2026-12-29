@@ -73,13 +73,21 @@ object UpdateScheduler {
         override suspend fun doRemoteWork(): Result {
             if (!BuildConfig.IN_APP_UPDATER || !DataStore.updateCheckAuto) return Result.success()
             val result = withContext(Dispatchers.IO) { UpdateChecker.check(applicationContext) }
-            if (result is UpdateChecker.Result.Available) {
-                val offer = result.offer
-                if (offer.versionCode == 0L || offer.versionCode != DataStore.updateSkippedVersionCode) {
-                    UpdateNotifications.available(applicationContext, offer)
+            when (result) {
+                is UpdateChecker.Result.Available -> {
+                    val offer = result.offer
+                    if (offer.versionCode == 0L || offer.versionCode != DataStore.updateSkippedVersionCode) {
+                        UpdateNotifications.available(applicationContext, offer)
+                    }
+                    Result.success()
+                }
+                is UpdateChecker.Result.UpToDate -> Result.success()
+                // A temporary GitHub/network failure must not be recorded as a successful daily check.
+                is UpdateChecker.Result.Failed -> {
+                    Logs.w("UpdateScheduler: transient update check failure: ${result.message}")
+                    Result.retry()
                 }
             }
-            return Result.success()
         }
     }
 }
