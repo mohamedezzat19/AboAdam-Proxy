@@ -1,3 +1,13 @@
+#### 1.0.4
+
+* Update the bundled ThroneCore engine to the upstream 2.2.0 core revision.
+* Improve profile cards, compact rows, touch targets and connection status layout.
+* Improve Arabic labels and connection/update error wording.
+* Reduce repeated foreground notification refreshes when traffic is unchanged.
+* Retry failed background update checks instead of treating network errors as successful checks.
+* Clean up stale update notifications and temporary APK files after completion.
+* Keep the existing package, signing identity and supported Android ABIs.
+
 #### 1.0.2
 
 * Refresh the Abo Adam Proxy app identity and launcher icon.
