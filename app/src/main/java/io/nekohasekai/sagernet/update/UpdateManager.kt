@@ -97,6 +97,7 @@ object UpdateManager {
                 val file = fetch(offer)
                 _state.value = State.Verifying(offer)
                 UpdateVerifier.verify(app, file, offer)
+                ensureActive()
                 _state.value = State.Installing(offer)
                 if (isServiceRunning()) DataStore.resumeAfterUpdate = DataStore.selectedProxy
                 UpdateNotifications.cancelProgress(app)
@@ -191,7 +192,11 @@ object UpdateManager {
                 UpdateNotifications.installPrompt(context, confirm)
             }
 
-            PackageInstaller.STATUS_SUCCESS -> _state.value = State.Idle
+            PackageInstaller.STATUS_SUCCESS -> {
+                UpdateNotifications.cancelProgress(context)
+                _state.value = State.Idle
+                scope.launch { updateDir(context).deleteRecursively() }
+            }
 
             PackageInstaller.STATUS_FAILURE_ABORTED -> fail(offer, context.getString(R.string.update_install_cancelled))
 
