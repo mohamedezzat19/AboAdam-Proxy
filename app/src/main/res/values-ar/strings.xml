@@ -1396,7 +1396,7 @@
     <string name="update_current_version">الإصدار الحالي: %s</string>
     <string name="update_dialog_title">إصدار جديد متاح</string>
     <string name="update_downloading">جارٍ تنزيل التحديث</string>
-    <string name="update_downloading_x">جارٍ تنزيل Throne %s</string>
+    <string name="update_downloading_x">جارٍ تنزيل أبو آدم بروكسي %s</string>
     <string name="update_error_package">التنزيل ليس تحديثًا لهذا التطبيق.</string>
     <string name="update_error_parse">التنزيل ليس ملف APK صالحًا.</string>
     <string name="update_error_pin">التنزيل غير موقّع بمفتاح إصدار Throne.</string>
@@ -1411,12 +1411,12 @@
     <string name="update_installing_hint">أكّد التثبيت في نافذة النظام.</string>
     <string name="update_new_version">الإصدار الجديد: %s</string>
     <string name="update_new_version_pre">الإصدار الجديد: %s (إصدار تجريبي)</string>
-    <string name="update_notification_available">Throne %s متاح</string>
+    <string name="update_notification_available">يتوفر تحديث أبو آدم بروكسي %s</string>
     <string name="update_notification_available_text">انقر لرؤية التحديث</string>
     <string name="update_notification_channel">تحديثات التطبيق</string>
     <string name="update_notification_ready">التحديث جاهز</string>
     <string name="update_notification_tap_install">انقر للتثبيت</string>
-    <string name="update_permission_message">لتحديث نفسه، يحتاج Throne إلى صلاحية تثبيت التطبيقات. فعّلها لـ Throne في الشاشة التالية ثم عد.</string>
+    <string name="update_permission_message">يحتاج أبو آدم بروكسي إلى إذن تثبيت التطبيقات لتحديث نفسه. فعّل الإذن له في الشاشة التالية ثم ارجع إلى التطبيق.</string>
     <string name="update_permission_title">السماح بتثبيت التحديثات</string>
     <string name="update_progress">%1$s / %2$s</string>
     <string name="update_reason_no_abi">لا يوجد APK لـ %s</string>
