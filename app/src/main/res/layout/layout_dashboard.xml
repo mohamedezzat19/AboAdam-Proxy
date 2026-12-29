@@ -30,7 +30,10 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="32dp"
+            android:paddingStart="28dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="28dp"
+            android:paddingBottom="28dp"
             android:visibility="gone"
             tools:visibility="visible">
 
@@ -91,8 +94,9 @@
                     android:id="@+id/dashboard_message_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:gravity="center"
+                    android:lineSpacingExtra="2dp"
                     android:textAppearance="?android:attr/textAppearanceSmall"
                     android:textColor="?android:attr/textColorSecondary"
                     tools:text="@string/dashboard_stopped" />
@@ -101,7 +105,8 @@
                     android:id="@+id/dashboard_message_action"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="20dp"
+                    android:minHeight="48dp"
                     tools:text="@string/menu_configuration" />
 
                 <com.google.android.material.button.MaterialButton
