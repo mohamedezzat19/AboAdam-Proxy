@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">أبو آدم بروكسي</string>
+    <string name="app_name_long">أبو آدم بروكسي</string>
+
     <string name="menu_group">مجموعة</string>
     <string name="menu_configuration">ترتيب</string>
     <string name="version_x">الإصدار (%s)</string>
