@@ -258,7 +258,7 @@ class ServiceNotification(
     private fun broadcastAction(icon: Int, title: CharSequence, action: String, requestCode: Int) =
         NotificationCompat.Action.Builder(
             icon, title, PendingIntent.getBroadcast(
-                context, requestCode, Intent(action).setPackage(service.packageName), flags
+                context, requestCode, Intent(action).setPackage(context.packageName), flags
             )
         ).setShowsUserInterface(false).build()
 
