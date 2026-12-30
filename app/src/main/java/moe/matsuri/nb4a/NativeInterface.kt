@@ -60,6 +60,11 @@ class NativeInterface : PlatformInterface {
         return service.openTun(options)
     }
 
+    // This build does not include the optional root helper required for TPROXY socket binding.
+    override fun controlTransparentSocket(fd: Int, bindAddress: String, bindPort: Int) {
+        throw UnsupportedOperationException("transparent socket control requires root support")
+    }
+
     override fun useProcFS(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
 
     override fun findConnectionOwner(
