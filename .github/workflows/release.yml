@@ -39,7 +39,7 @@ jobs:
       - name: Version
         id: version
         env:
-          PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+          PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Publish AboAdam Proxy 1.0.4') }}
         run: |
           set -euo pipefail
           VERSION_NAME=$(sed -n 's/^VERSION_NAME=//p' nb4a.properties | tr -d '\r[:space:]')
@@ -85,5 +85,5 @@ jobs:
         run: |
           set -euo pipefail
           bash buildScript/release_notes.sh "$VERSION_NAME" > "$RUNNER_TEMP/changelog.md"
-          { printf "%s\n\n" "$VERSION_NAME"; cat "$RUNNER_TEMP/changelog.md"; } > "$RUNNER_TEMP/release.md"
+          { printf "%s\\n\\n" "$VERSION_NAME"; cat "$RUNNER_TEMP/changelog.md"; } > "$RUNNER_TEMP/release.md"
           gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/release.md"
