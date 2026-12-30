@@ -19,6 +19,8 @@ import io.nekohasekai.sagernet.ktx.app
 import io.nekohasekai.sagernet.utils.DefaultNetworkListener
 import io.nekohasekai.sagernet.utils.PackageCache
 import io.nekohasekai.sagernet.utils.WifiStateAccess
+import io.throneproj.mobile.AutoRedirectHandler
+import io.throneproj.mobile.AutoRedirectSession
 import io.throneproj.mobile.ConnectionOwner
 import io.throneproj.mobile.InterfaceUpdateListener
 import io.throneproj.mobile.LocalDNSTransport
@@ -58,6 +60,13 @@ class NativeInterface : PlatformInterface {
     override fun openTun(options: TunOptions): Int {
         val service = DataStore.vpnService ?: error("android: no VpnService")
         return service.openTun(options)
+    }
+
+    // Root auto-redirect is not packaged in this non-root Android build.
+    override fun usePlatformAutoRedirect(): Boolean = false
+
+    override fun createAutoRedirect(options: ByteArray, handler: AutoRedirectHandler): AutoRedirectSession {
+        throw UnsupportedOperationException("auto-redirect requires root support")
     }
 
     // This build does not include the optional root helper required for TPROXY socket binding.
