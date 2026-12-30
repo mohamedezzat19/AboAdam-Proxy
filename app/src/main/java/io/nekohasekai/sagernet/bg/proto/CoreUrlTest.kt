@@ -43,7 +43,7 @@ suspend fun urlTestCurrent(instance: Instance, core: CoreConfig, url: String, ti
                     tunnelUp.set(connected)
                 }
 
-                override fun onStalled() = Unit
+                override fun onStalled(tag: String?) = Unit
 
                 override fun onDone() {
                     continuation.completeWith(Result.success(Unit))
