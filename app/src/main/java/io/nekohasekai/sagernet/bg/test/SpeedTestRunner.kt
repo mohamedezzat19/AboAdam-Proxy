@@ -88,13 +88,11 @@ internal class SpeedTestRunner(private val session: TestSession) {
             return@coroutineScope
         }
         request.apply {
-            testDownload = mode == SpeedTestSettings.FULL || mode == SpeedTestSettings.DOWNLOAD_ONLY
+            testDownload = countryOnly || mode == SpeedTestSettings.FULL || mode == SpeedTestSettings.DOWNLOAD_ONLY
             testUpload = mode == SpeedTestSettings.FULL || mode == SpeedTestSettings.UPLOAD_ONLY
             simpleDownload = mode == SpeedTestSettings.SIMPLE_DOWNLOAD
             simpleDownloadAddr = session.options.simpleDlUrl
             timeoutMs = session.options.speedTimeoutMs
-            onlyCountry = countryOnly
-            countryConcurrency = session.options.concurrency
         }
         traffic.reset()
         val results = Channel<SpeedTestResult>(Channel.UNLIMITED)
