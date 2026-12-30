@@ -44,6 +44,8 @@ class ServiceNotification(
     private val service: BaseService.Interface, title: String,
     channel: String, visible: Boolean = false,
 ) : BroadcastReceiver() {
+    private val context: Context get() = service as Context
+
     companion object {
         const val notificationId = 1
         val flags =
@@ -82,22 +84,22 @@ class ServiceNotification(
 
     suspend fun postNotificationSpeedUpdate(stats: SpeedDisplayData) {
         val direct = showDirectSpeed
-        fun speed(bytes: Long) = service.getString(
-            R.string.speed, Formatter.formatFileSize(service, bytes)
+        fun speed(bytes: Long) = context.getString(
+            R.string.speed, Formatter.formatFileSize(context, bytes)
         )
         val speedText = if (direct) {
-            service.getString(
+            context.getString(
                 R.string.speed_detail,
                 speed(stats.txRateProxy), speed(stats.rxRateProxy),
                 speed(stats.txRateDirect), speed(stats.rxRateDirect)
             )
         } else {
-            service.getString(R.string.traffic, speed(stats.txRateProxy), speed(stats.rxRateProxy))
+            context.getString(R.string.traffic, speed(stats.txRateProxy), speed(stats.rxRateProxy))
         }
-        val totalText = service.getString(
+        val totalText = context.getString(
             R.string.traffic,
-            Formatter.formatFileSize(service, stats.txTotal),
-            Formatter.formatFileSize(service, stats.rxTotal)
+            Formatter.formatFileSize(context, stats.txTotal),
+            Formatter.formatFileSize(context, stats.rxTotal)
         )
         val changed = useBuilder {
             if (speedText == postedSpeed && totalText == postedTotal) return@useBuilder false
@@ -173,32 +175,29 @@ class ServiceNotification(
     @Volatile
     private var closed = false
 
-    private val builder = NotificationCompat.Builder(service as Context, channel)
+    private val builder = NotificationCompat.Builder(context, channel)
         .setWhen(0)
-        .setTicker(service.getString(R.string.forward_success))
+        .setTicker(context.getString(R.string.forward_success))
         .setContentTitle(title)
         .setOnlyAlertOnce(true)
-        .setContentIntent(SagerNet.configureIntent(service))
+        .setContentIntent(SagerNet.configureIntent(context))
         .setSmallIcon(R.drawable.ic_throne_tile)
         .setCategory(NotificationCompat.CATEGORY_SERVICE)
         .setPriority(if (visible) NotificationCompat.PRIORITY_LOW else NotificationCompat.PRIORITY_MIN)
 
     private val buildLock = Mutex()
 
-    private suspend fun useBuilder(f: (NotificationCompat.Builder) -> Unit) {
-        buildLock.withLock {
-            f(builder)
-        }
-    }
+    private suspend fun <T> useBuilder(f: (NotificationCompat.Builder) -> T): T =
+        buildLock.withLock { f(builder) }
 
     init {
         service as Context
 
         Theme.apply(app)
         Theme.apply(service)
-        builder.color = service.getColorAttr(R.attr.colorPrimary)
+        builder.color = context.getColorAttr(R.attr.colorPrimary)
 
-        service.registerReceiver(this, IntentFilter().apply {
+        context.registerReceiver(this, IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(Intent.ACTION_SCREEN_OFF)
         })
@@ -218,7 +217,7 @@ class ServiceNotification(
             it.clearActions()
             for (action in actions) when (action) {
                 ACTION_STOP -> it.addAction(
-                    broadcastAction(R.drawable.ic_notification_stop, service.getText(R.string.stop), Action.CLOSE, 1)
+                    broadcastAction(R.drawable.ic_notification_stop, context.getText(R.string.stop), Action.CLOSE, 1)
                 )
 
                 ACTION_PREVIOUS -> if (canCycle) it.addAction(
@@ -239,8 +238,8 @@ class ServiceNotification(
                     NotificationCompat.Action.Builder(
                         R.drawable.ic_notification_switch, service.getText(R.string.notification_switch),
                         PendingIntent.getActivity(
-                            service, 4,
-                            Intent(service, SwitchActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            context, 4,
+                            Intent(context, SwitchActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                             flags,
                         )
                     ).setShowsUserInterface(true).build()
@@ -259,7 +258,7 @@ class ServiceNotification(
     private fun broadcastAction(icon: Int, title: CharSequence, action: String, requestCode: Int) =
         NotificationCompat.Action.Builder(
             icon, title, PendingIntent.getBroadcast(
-                service as Context, requestCode, Intent(action).setPackage(service.packageName), flags
+                context, requestCode, Intent(action).setPackage(service.packageName), flags
             )
         ).setShowsUserInterface(false).build()
 
@@ -293,7 +292,7 @@ class ServiceNotification(
 
     // A late update after destroy() would post the notification again with no service behind it.
     private suspend fun update() = useBuilder {
-        if (!closed) NotificationManagerCompat.from(service as Service).notify(notificationId, it.build())
+        if (!closed) NotificationManagerCompat.from(context).notify(notificationId, it.build())
     }
 
     fun destroy() {
@@ -304,6 +303,6 @@ class ServiceNotification(
         } else {
             (service as Service).stopForeground(true)
         }
-        service.unregisterReceiver(this)
+        context.unregisterReceiver(this)
     }
 }
