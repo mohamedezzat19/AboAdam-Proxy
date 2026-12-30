@@ -73,7 +73,7 @@ object UpdateScheduler {
         override suspend fun doRemoteWork(): Result {
             if (!BuildConfig.IN_APP_UPDATER || !DataStore.updateCheckAuto) return Result.success()
             val result = withContext(Dispatchers.IO) { UpdateChecker.check(applicationContext) }
-            when (result) {
+            return when (result) {
                 is UpdateChecker.Result.Available -> {
                     val offer = result.offer
                     if (offer.versionCode == 0L || offer.versionCode != DataStore.updateSkippedVersionCode) {
