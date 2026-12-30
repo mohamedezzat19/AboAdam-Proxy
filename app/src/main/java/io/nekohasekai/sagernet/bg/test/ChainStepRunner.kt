@@ -152,6 +152,8 @@ internal object ChainStepRunner {
             if (tag != null && connected) tunnelsUp.add(tag)
         }
 
+        override fun onStalled(tag: String?) = Unit
+
         override fun onDone() = guarded(done)
     }
 }
