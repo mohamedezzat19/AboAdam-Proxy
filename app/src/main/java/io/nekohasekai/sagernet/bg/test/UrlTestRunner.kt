@@ -96,6 +96,8 @@ internal class UrlTestRunner(session: TestSession) : LatencySweep(session) {
             }
         }
 
+        override fun onStalled(tag: String?) = Unit
+
         override fun onDone() = guarded(done)
     }
 
